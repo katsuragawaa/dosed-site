@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mlOOvXMQouoSKAHjwd9IpEudeZK7HxTsnjY6lmUrKy0='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Te chamaram pra uma turma no DOSED</title>
+<meta name="description" content="Entre na turma pelo DOSED: cada um lembra dos próprios remédios e a turma vê quem está em dia.">
+<meta property="og:title" content="Te chamaram pra uma turma no DOSED">
+<meta property="og:description" content="Cada um lembra dos próprios remédios e a turma vê quem está em dia. Os remédios de ninguém aparecem pra ninguém.">
+<meta property="og:image" content="https://katsuragawaa.github.io/dosed-site/turma/preview.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Figtree:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../">DOSED</a>
+</header>
+<main class="turma">
+<svg class="dosi" viewBox="0 0 200 200" width="104" height="104" role="img" aria-label="Dosi, o mascote, acenando">
+<g fill="none" stroke="#1C1B1A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M84 152 L82 182"/><path d="M116 152 L118 182"/><path d="M100 32 Q98 18 108 14"/>
+<ellipse cx="74" cy="186" rx="13" ry="6" fill="#FFFDF7"/><ellipse cx="126" cy="186" rx="13" ry="6" fill="#FFFDF7"/><circle cx="112" cy="12" r="6" fill="#F5BCDD"/>
+<path d="M40 108 Q24 118 30 134"/><path d="M160 104 Q180 92 174 70"/><circle cx="174" cy="66" r="7" fill="#F6D86B"/>
+<path d="M100 32 C142 32 166 64 166 100 C166 138 140 160 100 160 C60 160 34 138 34 100 C34 64 58 32 100 32 Z" fill="#F6D86B"/>
+<path d="M84 114 Q100 130 116 114"/>
+</g>
+<ellipse cx="80" cy="92" rx="8" ry="10" fill="#1C1B1A"/><ellipse cx="120" cy="92" rx="8" ry="10" fill="#1C1B1A"/>
+<ellipse cx="62" cy="110" rx="9" ry="5" fill="#F29BC8" opacity="0.7"/><ellipse cx="138" cy="110" rx="9" ry="5" fill="#F29BC8" opacity="0.7"/>
+</svg>
+<h1>Te chamaram pra uma turma no DOSED</h1>
+<p class="lead">No DOSED, cada um lembra dos próprios remédios e a turma vê quem está em dia. Os remédios de ninguém aparecem pra ninguém.</p>
+
+<a id="open" class="button" href="#" hidden>Abrir no DOSED</a>
+
+<section class="box box-lilac" aria-labelledby="sem-app">
+<h2 id="sem-app">Ainda não tem o app?</h2>
+<ol class="steps">
+<li>Entre no teste do DOSED: <a href="https://play.google.com/apps/testing/com.dosedlabs.dosed">participar do teste</a>.</li>
+<li>Instale pelo Google Play e entre com sua conta Google.</li>
+<li>Volte a esta página e toque em <b>Abrir no DOSED</b>.</li>
+</ol>
+<p class="small">Enquanto o DOSED está em teste, o Google Play só libera o app pra quem está na lista de testadores.</p>
+</section>
+
+<section id="code-box" class="box box-pink" aria-labelledby="codigo" hidden>
+<h2 id="codigo">Se o botão não abrir</h2>
+<p>No DOSED, vá em Turma, toque em Tenho um código e digite:</p>
+<p id="code" class="code"></p>
+</section>
+</main>
+<footer>
+<p>O DOSED é para maiores de 18 anos. Ele só lembra e acompanha; não substitui orientação médica.</p>
+<p>DOSED Labs &middot; <a href="mailto:app.dosed@gmail.com">app.dosed@gmail.com</a></p>
+<p><a href="../">Início</a> &middot; <a href="../privacidade/">Política de Privacidade</a> &middot; <a href="../excluir-conta/">Apagar conta</a></p>
+</footer>
+<script>
+(function () {
+  var ALPHABET = /[^ABCDEFGHJKLMNPQRSTUVWXYZ23456789]/g;
+  var raw = location.hash.slice(1);
+  try {
+    raw = decodeURIComponent(raw);
+  } catch (e) {
+    raw = '';
+  }
+  var code = raw.toUpperCase().replace(ALPHABET, '');
+  if (code.length !== 8) return;
+  var dev = /(^|[?&])app=dev(&|$)/.test(location.search.slice(1));
+  var target = dev
+    ? 'scheme=dosed-dev;package=com.dosed.app.dev;'
+    : 'scheme=dosed;package=com.dosedlabs.dosed;S.browser_fallback_url=' +
+      encodeURIComponent('https://play.google.com/store/apps/details?id=com.dosedlabs.dosed&referrer=turma%3D' + code) +
+      ';';
+  var open = document.getElementById('open');
+  open.href = 'intent://invite/' + code + '#Intent;' + target + 'end';
+  open.hidden = false;
+  document.getElementById('code').textContent = code.slice(0, 4) + ' ' + code.slice(4);
+  document.getElementById('code-box').hidden = false;
+})();
+</script>
+</body>
+</html>
